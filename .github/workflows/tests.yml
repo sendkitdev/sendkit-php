@@ -46,8 +46,3 @@ jobs:
         run: gh release create ${{ github.ref_name }} --generate-notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update Packagist
-        run: |
-          curl -s -X POST "https://packagist.org/api/update-package?username=paulocastellano&apiToken=${{ secrets.PACKAGIST_TOKEN }}" \
-            -d '{"repository":{"url":"https://github.com/sendkitdev/sendkit-php"}}'
